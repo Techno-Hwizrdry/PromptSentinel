@@ -5,11 +5,13 @@ from transformers import (
     AutoModelForSequenceClassification,
     BatchEncoding,
     DataCollatorWithPadding,
+    PreTrainedModel,
     PreTrainedTokenizer,
     PreTrainedTokenizerFast,
     Trainer,
     TrainingArguments,
 )
+from transformers.tokenization_utils_base import PreTrainedTokenizerBase
 
 type AnyTokenizer = PreTrainedTokenizer | PreTrainedTokenizerFast
 
@@ -22,14 +24,14 @@ def preprocess(examples: dict, tokenizer: AnyTokenizer) -> BatchEncoding:
 
 
 def save_model(
-    model: AutoModelForSequenceClassification, tokenizer: AutoTokenizer, filename: str
+    model: PreTrainedModel, tokenizer: PreTrainedTokenizerBase, filename: str
 ) -> None:
     model.save_pretrained(filename)
     tokenizer.save_pretrained(filename)
     print(f"Training complete. Model saved to {filename}")
 
 
-def setup() -> tuple[str, AutoModelForSequenceClassification]:
+def setup() -> tuple[str, PreTrainedModel]:
     device = "cuda" if torch.cuda.is_available() else "cpu"
     model_name = "distilbert-base-uncased"
     model = AutoModelForSequenceClassification.from_pretrained(
