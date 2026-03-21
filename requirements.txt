@@ -10,6 +10,7 @@ torchaudio==2.4.0
 
 # Supporting Libraries for PromptSentinel
 pandas
+pre-commit
 
 # For evaluation metrics
 scikit-learn

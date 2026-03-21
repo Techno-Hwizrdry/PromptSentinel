@@ -1,38 +1,42 @@
 import torch
 from datasets import load_dataset
 from transformers import (
-    AutoTokenizer, 
+    AutoTokenizer,
     AutoModelForSequenceClassification,
     BatchEncoding,
     DataCollatorWithPadding,
     PreTrainedTokenizer,
     PreTrainedTokenizerFast,
     Trainer,
-    TrainingArguments, 
+    TrainingArguments,
 )
 
 type AnyTokenizer = PreTrainedTokenizer | PreTrainedTokenizerFast
 
-def preprocess(examples: dict,  tokenizer: AnyTokenizer) -> BatchEncoding:
+
+def preprocess(examples: dict, tokenizer: AnyTokenizer) -> BatchEncoding:
     """
     Tokenizes input text and returns a BatchEncoding object.
     """
     return tokenizer(examples["text"], truncation=True, padding=True)
 
-def save_model(model: AutoModelForSequenceClassification, 
-               tokenizer: AutoTokenizer,
-               filename: str) -> None:
+
+def save_model(
+    model: AutoModelForSequenceClassification, tokenizer: AutoTokenizer, filename: str
+) -> None:
     model.save_pretrained(filename)
     tokenizer.save_pretrained(filename)
     print(f"Training complete. Model saved to {filename}")
 
+
 def setup() -> tuple[str, AutoModelForSequenceClassification]:
     device = "cuda" if torch.cuda.is_available() else "cpu"
     model_name = "distilbert-base-uncased"
-    model = AutoModelForSequenceClassification\
-        .from_pretrained(model_name, num_labels=2)\
-        .to(device)
+    model = AutoModelForSequenceClassification.from_pretrained(
+        model_name, num_labels=2
+    ).to(device)
     return (model_name, model)
+
 
 def train_model() -> None:
     model_name, model = setup()
@@ -44,9 +48,7 @@ def train_model() -> None:
     # Preprocess
     tokenizer = AutoTokenizer.from_pretrained(model_name)
     tokenized_data = dataset.map(
-         preprocess,
-         batched=True,
-         fn_kwargs={"tokenizer": tokenizer}
+        preprocess, batched=True, fn_kwargs={"tokenizer": tokenizer}
     )
     data_collator = DataCollatorWithPadding(tokenizer=tokenizer)
 
@@ -54,14 +56,14 @@ def train_model() -> None:
     training_args = TrainingArguments(
         output_dir="./sentinel_model_v1",
         learning_rate=2e-5,
-        per_device_train_batch_size=8, # Adjust to 8 if you get "Out of Memory"
+        per_device_train_batch_size=8,  # Adjust to 8 if you get "Out of Memory"
         per_device_eval_batch_size=8,  # Add this to keep eval memory low too
         num_train_epochs=3,
         weight_decay=0.01,
         eval_strategy="epoch",
         save_strategy="epoch",
         load_best_model_at_end=True,
-        fp16=True, # NOTE: Uses Tensor Cores on my RTX 3060 for 2x speed
+        fp16=True,  # NOTE: Uses Tensor Cores on my RTX 3060 for 2x speed
     )
 
     # Initialize Trainer
@@ -76,8 +78,9 @@ def train_model() -> None:
 
     print("Starting training on GPU...")
     trainer.train()
-    
+
     save_model(model, tokenizer, "./fine_tuned_sentinel")
+
 
 if __name__ == "__main__":
     train_model()
