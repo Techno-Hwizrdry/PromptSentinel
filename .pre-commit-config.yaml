@@ -6,7 +6,7 @@ repos:
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.15.7
     hooks:
-      - id: ruff
+      - id: ruff-check
         args: [ --fix ]   # This fixes small errors like unused imports
       - id: ruff-format   # This makes the code look pretty
   - repo: https://github.com/pre-commit/mirrors-mypy
