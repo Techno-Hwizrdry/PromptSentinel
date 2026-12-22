@@ -24,7 +24,7 @@ def main() -> None:
     print("\n--- Benchmark Results ---")
     print(f"Device: {torch.cuda.get_device_name(0)}")
     print(f"Average Latency: {avg_latency:.2f} ms")
-    print(f"Throughput: {1000/avg_latency:.1f} prompts/sec")
+    print(f"Throughput: {1000 / avg_latency:.1f} prompts/sec")
 
 
 if __name__ == "__main__":
