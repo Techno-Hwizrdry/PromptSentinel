@@ -16,6 +16,11 @@ jobs:
         with:
           fetch-depth: 0 # gitleaks scans history
 
+      # The pre-commit gitleaks hook scans only staged changes, so in CI it
+      # checks nothing. This step scans every commit instead.
+      - name: Scan full git history for secrets
+        run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.30.0 git /repo --redact
+
       - uses: actions/setup-python@v7
         with:
           python-version: "3.x"
