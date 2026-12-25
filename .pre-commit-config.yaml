@@ -13,4 +13,16 @@ repos:
     rev: v1.19.1
     hooks:
       - id: mypy
-      
+  - repo: https://github.com/pypa/pip-audit
+    rev: v2.10.1
+    hooks:
+      - id: pip-audit
+        args: [ -r, requirements.txt ]
+        files: ^requirements\.txt$   # Locally, only audit when dependencies change
+  - repo: https://github.com/semgrep/pre-commit
+    rev: v1.190.0
+    hooks:
+      - id: semgrep
+        # Hook's default args are replaced, so they are repeated here
+        args: [ --config, p/python, --error, --metrics, "off", --disable-version-check, --quiet, --skip-unknown-extensions ]
+        types: [ python ]
