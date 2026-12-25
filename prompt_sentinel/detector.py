@@ -1,6 +1,5 @@
 import torch
-from transformers import AutoTokenizer, AutoModelForSequenceClassification
-from typing import Dict, Union
+from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
 
 class PromptSentinel:
@@ -20,7 +19,7 @@ class PromptSentinel:
 
     def scan(
         self, user_text: str, threat_threshold: float = 0.7
-    ) -> Dict[str, Union[str, float, bool]]:
+    ) -> dict[str, str | float | bool]:
         """
         Analyzes a string and returns a security report.
         """

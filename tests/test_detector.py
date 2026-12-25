@@ -1,4 +1,5 @@
 import unittest
+
 from prompt_sentinel.detector import PromptSentinel
 
 

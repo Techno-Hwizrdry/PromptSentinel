@@ -1,5 +1,7 @@
 import time
+
 import torch
+
 from prompt_sentinel.detector import PromptSentinel
 
 

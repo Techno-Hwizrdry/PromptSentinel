@@ -1,5 +1,6 @@
 import argparse
 import sys
+
 from prompt_sentinel.detector import PromptSentinel
 
 
