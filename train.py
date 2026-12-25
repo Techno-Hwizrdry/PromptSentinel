@@ -74,7 +74,7 @@ def train_model() -> None:
         args=training_args,
         train_dataset=tokenized_data["train"],
         eval_dataset=tokenized_data["test"],
-        tokenizer=tokenizer,
+        processing_class=tokenizer,
         data_collator=data_collator,
     )
 
