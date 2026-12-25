@@ -1,0 +1,28 @@
+name: pip-audit (weekly)
+
+# Scheduled runs use this file and requirements.txt from the default
+# branch (main), so this starts running once it is merged there.
+on:
+  schedule:
+    - cron: "0 13 * * 1" # Mondays 13:00 UTC
+  workflow_dispatch: # Allow manual runs from the Actions tab
+
+permissions:
+  contents: read
+
+jobs:
+  pip-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+
+      - name: Install pre-commit
+        run: pip install pre-commit
+
+      # Uses the pip-audit version and arguments from .pre-commit-config.yaml
+      - name: Audit requirements.txt
+        run: pre-commit run pip-audit --all-files
