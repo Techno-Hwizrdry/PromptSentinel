@@ -20,7 +20,7 @@ def preprocess(examples: dict, tokenizer: AnyTokenizer) -> BatchEncoding:
     """
     Tokenizes input text and returns a BatchEncoding object.
     """
-    return tokenizer(examples["text"], truncation=True, padding=True)
+    return tokenizer(examples["text"], truncation=True)
 
 
 def save_model(
@@ -64,6 +64,7 @@ def train_model() -> None:
         weight_decay=0.01,
         eval_strategy="epoch",
         save_strategy="epoch",
+        save_total_limit=1,  # Keeps the best and latest checkpoints only
         load_best_model_at_end=True,
         fp16=True,  # NOTE: Uses Tensor Cores on my RTX 3060 for 2x speed
     )

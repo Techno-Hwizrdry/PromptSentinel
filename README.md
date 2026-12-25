@@ -6,10 +6,10 @@ A Python library and defensive tool designed to detect prompt injection attacks 
 
 ## Prerequisites
 
-This library requires Python version 3.12.3+.  To run the demo tool (`main.py`), you will also need to install virtualenv.  The prerequisites can be installed on a Debian based linux machine, like so:
+This library requires Python version 3.13+.  To run the demo tool (`main.py`), you will also need to install virtualenv.  The prerequisites can be installed on a Debian based linux machine, like so:
 
 ```bash
-sudo apt-get install python3.12 python3-pip python3.12-dev && sudo pip3 install virtualenv
+sudo apt-get install python3 python3-pip python3-dev python3-virtualenv
 ```
 
 ## Setup
@@ -77,7 +77,7 @@ python3 -m unittest discover tests/
 Run a sample benchmark on your GPU:
 
 ```bash
-python3 scripts/benchmark_latency.py
+python3 -m scripts.benchmark
 ```
 
 ## Algorithms & Models

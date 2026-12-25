@@ -5,12 +5,7 @@
 torch==2.16.0
 
 # Supporting Libraries for PromptSentinel
-pandas
 pre-commit
-
-# For evaluation metrics
-scikit-learn
-sentence-transformers
 
 # Hugging Face
 # For high-performance training loops
