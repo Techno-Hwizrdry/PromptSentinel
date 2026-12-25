@@ -6,10 +6,10 @@ A Python library and defensive tool designed to detect prompt injection attacks 
 
 ## Prerequisites
 
-This library requires Python version 3.13+.  To run the demo tool (`main.py`), you will also need to install virtualenv.  The prerequisites can be installed on a Debian based linux machine, like so:
+This library requires Python version 3.13+.  To run the demo tool (`main.py`), you will also need Python's built-in `venv` module.  Most Linux distributions include it with Python; Debian based distributions package it separately, so install the prerequisites like so:
 
 ```bash
-sudo apt-get install python3 python3-pip python3-dev python3-virtualenv
+sudo apt-get install python3 python3-pip python3-dev python3-venv
 ```
 
 ## Setup
